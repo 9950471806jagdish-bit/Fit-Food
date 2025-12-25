@@ -1,0 +1,548 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga & Health Foods Menu</title>
+    
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            color: #333;
+        }
+
+        .menu_text {
+            padding-top: 20px ;
+            padding-bottom: 20px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c5b4c;
+            font-weight: 600;
+        }
+
+        /* Category Filter Buttons */
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background-color: #e8f5e9; /* Light green hover */
+            border-color: #4caf50;
+        }
+        
+        .category-btn.active {
+            background-color: #4caf50; /* Active green */
+            color: #fff;
+            border-color: #4caf50;
+        }
+        
+        /* Menu Item Card Styles */
+        .menu-container {
+            display: grid;
+            gap: 25px;
+        }
+
+        .food-card {
+            display: flex;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+        
+        .food-card.hide {
+            display: none;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .food-details {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+            background-color: #ddffde;
+        }
+
+        .food-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .food-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c5b4c;
+            background-color: #e8f5e9;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .food-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .add-btn {
+            align-self: flex-end;
+            padding: 8px 18px;
+            border: none;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .add-btn:hover {
+            background-color: #388e3c;
+        }
+        
+        /* Responsive adjustments for mobile */
+        @media (max-width: 600px) {
+            .food-card {
+                flex-direction: column;
+            }
+            .food-card img {
+                width: 100%;
+                height: 180px;
+            }
+            .food-details {
+                padding: 15px;
+            }
+        }
+        
+        /* --- Toast Notification Styles --- */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 16px 24px;
+            background-color: #333;
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeInToast 0.5s forwards, fadeOutToast 0.5s 2.5s forwards;
+        }
+
+        @keyframes fadeInToast {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOutToast {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="menu_text">🌿 Healthy Fuel Menu</h1>
+
+        <div class="category-filters">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="yoga">Yoga Specific</button>
+            <button class="category-btn" data-category="high-protein">High Protein</button>
+            <button class="category-btn" data-category="balanced">Balanced Meals</button>
+            <button class="category-btn" data-category="drinks">Health Drinks</button>
+        </div>
+
+        <div class="menu-container">
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/Sunrise Kitchari Bowl.jpeg' %}" alt="Kitchari Bowl">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Sunrise Kitchari Bowl</h2>
+                        <span class="price">₹250</span>
+                    </div>
+                    <p class="food-description">A cleansing Ayurvedic classic with mung beans, basmati rice, and healing spices. Easy to digest and perfect for a post-yoga meal.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/Sprouted Moong Salad.jpg' %}" width="50px" alt="Sprouted Moong Salad">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Sprouted Moong Salad</h2>
+                        <span class="price">₹190</span>
+                    </div>
+                    <p class="food-description">Fresh sprouted moong, cucumber, tomato, and lemon dressing. Light, protein-rich, and aids digestion.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/avacado.jpeg' %}" alt="Avocado Toast">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Avocado & Chia Toast</h2>
+                        <span class="price">₹220</span>
+                    </div>
+                    <p class="food-description">Whole-wheat toast topped with fresh avocado, chia seeds, and a sprinkle of pink salt. Healthy fats for sustained energy.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/Vegan Lentil Soup.jpg' %}" alt=" Lentil Soup">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Nourishing Lentil Soup</h2>
+                        <span class="price">₹210</span>
+                    </div>
+                    <p class="food-description">Warm, comforting lentil soup with garden vegetables. Perfect for grounding and post-practice recovery.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/Detox Quinoa Salad.jpg' %}" alt="Detox Salad Bowl">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Detox Quinoa Salad</h2>
+                        <span class="price">₹280</span>
+                    </div>
+                    <p class="food-description">A vibrant mix of quinoa, kale, cucumber, and a light detoxifying lemon-ginger dressing. Cleansing and refreshing.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="yoga">
+                <img src="{% static 'images/health_category/Cardamom Oatmeal.jpg' %}" alt="Yogic Oatmeal">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Cardamom Oatmeal</h2>
+                        <span class="price">₹170</span>
+                    </div>
+                    <p class="food-description">Warm oats with almond milk, cardamom, and a touch of maple syrup. A gentle and energy-boosting breakfast.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Grilled Chicken & Broccoli.jpg' %}" alt="Grilled Breast">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Grilled & Broccoli</h2>
+                        <span class="price">₹390</span>
+                    </div>
+                    <p class="food-description">Perfectly grilled lean chicken breast with steamed broccoli. High in protein for muscle recovery and satiety.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Spicy Paneer Bhurji.jpg' %}" alt="Paneer Bhurji">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Spicy Paneer Bhurji</h2>
+                        <span class="price">₹320</span>
+                    </div>
+                    <p class="food-description">Crumbled cottage cheese stir-fried with bell peppers and spices, served with a side of multigrain roti. Vegetarian protein powerhouse.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Quinoa & Chickpea Protein Bowl.jpg' %}" alt="Quinoa Salad">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Quinoa & Protein Bowl</h2>
+                        <span class="price">₹280</span>
+                    </div>
+                    <p class="food-description">A robust bowl of quinoa, chickpeas, spinach, and a tangy lemon-tahini dressing. Excellent plant-based protein.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Protein Packed Scrambled Eggs.avif' %}" alt="Scramble">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Protein Packed Scrambled</h2>
+                        <span class="price">₹200</span>
+                    </div>
+                    <p class="food-description">Fluffy scrambled eggs with a choice of mushrooms or spinach. A quick and easy high-protein start to your day.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Spicy Red Lentil Dahl.avif' %}" alt="Lentil Dahl">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Spicy Red Lentil Dahl</h2>
+                        <span class="price">₹230</span>
+                    </div>
+                    <p class="food-description">Hearty and flavorful red lentil dahl, simmered with aromatic spices. A nutritious and filling vegetarian protein source.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="high-protein">
+                <img src="{% static 'images/health_category/Lean Chicken Caesar Salad.jpg' %}" alt="Cken Salad">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Lean Caesar Salad</h2>
+                        <span class="price">₹370</span>
+                    </div>
+                    <p class="food-description">Grilled chicken breast, crisp lettuce, cherry tomatoes, and a light Caesar dressing. A classic high-protein salad.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="balanced">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1740&auto=format&fit=crop" alt="Grilled Salmon">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Grilled Salmon & Quinoa</h2>
+                        <span class="price">₹450</span>
+                    </div>
+                    <p class="food-description">Rich in Omega-3s and protein. Served with fiber-rich quinoa and steamed asparagus for a perfectly balanced meal.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="balanced">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1740&auto=format&fit=crop" alt="Mediterranean Salad">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Mediterranean Salad</h2>
+                        <span class="price">₹300</span>
+                    </div>
+                    <p class="food-description">A vibrant, plant-based salad with chickpeas, cucumber, tomatoes, olives, and a light lemon-herb vinaigrette. High in fiber and protein.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="balanced">
+                <img src="{% static 'images/health_category/Herbed Chicken & Roasted Veggies.jpg' %}" alt=" Roasted Gies">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Herbed & Roasted Gies</h2>
+                        <span class="price">₹380</span>
+                    </div>
+                    <p class="food-description">Lean grilled chicken breast with a medley of roasted seasonal vegetables. A complete, protein-packed meal.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="balanced">
+                <img src="{% static 'images/health_category/Spicy Tofu & Brown Rice.jpg' %}" alt="Tofu Scramble">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Spicy Tofu & Brown Rice</h2>
+                        <span class="price">₹320</span>
+                    </div>
+                    <p class="food-description">Flavorful tofu stir-fry with mixed greens and brown rice. A vegan-friendly, balanced option.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="balanced">
+                <img src="{% static 'images/health_category/blackbean burger.jpeg' %}">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Wholesome Black Burger</h2>
+                        <span class="price">₹350</span>
+                    </div>
+                    <p class="food-description">Homemade black bean patty on a whole-wheat bun with fresh salad and sweet potato fries. Delicious and filling.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="balanced">
+                <img src="{% static 'images/health_category/Rainbow Veggie Power Bowl.jpg' %}" alt="Veggie Power Bowl">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Rainbow Veggie Power Bowl</h2>
+                        <span class="price">₹290</span>
+                    </div>
+                    <p class="food-description">A colourful bowl packed with roasted vegetables, mixed grains, and a light miso dressing. Rich in vitamins and fiber.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Turmeric Golden Latte.jpg' %}" alt="Golden Latte">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Turmeric Golden Latte</h2>
+                        <span class="price">₹180</span>
+                    </div>
+                    <p class="food-description">A warm, anti-inflammatory drink made with turmeric, ginger, cinnamon, and almond milk. Calming for the body and mind.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Post-Workout Green Smoothie.jpg' %}" alt="Green Smoothie">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Post-Workout Green Smoothie</h2>
+                        <span class="price">₹220</span>
+                    </div>
+                    <p class="food-description">Replenish your body with this nutrient-dense smoothie of spinach, banana, chia seeds, and plant-based protein. Aids muscle recovery.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Mixed Berry Detox Smoothie.jpg' %}" alt="Berry Detox Smoothie">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Mixed Berry Detox Smoothie</h2>
+                        <span class="price">₹240</span>
+                    </div>
+                    <p class="food-description">Antioxidant-rich berries blended with flax seeds and coconut water. Supports detoxification and hydration.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Fresh Tender Coconut Water.jpg' %}" alt="Fresh Coconut Water">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Fresh Tender Coconut Water</h2>
+                        <span class="price">₹150</span>
+                    </div>
+                    <p class="food-description">Pure and natural coconut water, electrolytes for instant hydration. A refreshing and natural energy boost.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Zesty Ginger Lemonade.jpg' %}" alt="Ginger Lemonade">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>Zesty Ginger Lemonade</h2>
+                        <span class="price">₹160</span>
+                    </div>
+                    <p class="food-description">Homemade lemonade infused with fresh ginger and mint. A soothing and invigorating drink.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+            <div class="food-card" data-category="drinks">
+                <img src="{% static 'images/health_category/Zesty Ginger Lemonade.jpg.jpg' %}" alt="ABC Juice">
+                <div class="food-details">
+                    <div class="food-header">
+                        <h2>ABC Detox Juice</h2>
+                        <span class="price">₹200</span>
+                    </div>
+                    <p class="food-description">A powerful blend of Apple, Beetroot, and Carrot juice. Rich in vitamins and minerals for overall well-being.</p>
+                    <button class="add-btn">ADD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- This function creates the pop-up notification ---
+        function showToast(message, duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = "✅ " + message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, duration);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Category Filtering Logic ---
+            const filterButtons = document.querySelectorAll('.category-btn');
+            const foodCards = document.querySelectorAll('.food-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const category = button.dataset.category;
+
+                    foodCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.classList.remove('hide');
+                        } else {
+                            card.classList.add('hide');
+                        }
+                    });
+                });
+            });
+
+            // --- Add to Cart Logic ---
+            document.querySelectorAll('.add-btn').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const productDiv = button.closest('.food-card');
+                    const name = productDiv.querySelector('h2').textContent.trim();
+                    const priceText = productDiv.querySelector('.price').textContent.trim();
+                    const price = parseInt(priceText.replace('₹', ''));
+                    const image = productDiv.querySelector('img').getAttribute('src');
+            
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+                    const existing = cart.find(item => item.name === name);
+                    if (existing) {
+                        existing.quantity += 1;
+                    } else {
+                        cart.push({ name, price, quantity: 1, image });
+                    }
+            
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    // Call the toast function to show the pop-up
+                    showToast(name + ' added to cart!');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

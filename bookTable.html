@@ -1,0 +1,362 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Booking</title>
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+.table_name{
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.tagline {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on small screens */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+@media (min-width: 768px) {
+    .booking-grid {
+        grid-template-columns: 1fr 1.5fr; /* Two columns on larger screens */
+    }
+}
+
+.restaurant-info-card, .booking-form-card {
+    background-color: #fdfdfd;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.restaurant-info-card h2, .booking-form-card h2 {
+    color: #2c5b4c;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 10px;
+}
+
+.restaurant-info-card h3 {
+    color: #333;
+    font-size: 1.4rem;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.restaurant-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.restaurant-info-card p {
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.map-placeholder {
+    margin-top: 20px;
+    background-color: #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 200px; /* Ensure iframe takes full height */
+}
+.map-placeholder iframe {
+    display: block; /* Remove extra space below iframe */
+}
+
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #4caf50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+.submit-btn, .new-booking-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 20px;
+}
+
+.submit-btn:hover, .new-booking-btn:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+}
+
+/* Confirmation Message */
+.confirmation-message {
+    background-color: #e8f5e9;
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.confirmation-message h3 {
+    color: #2c5b4c;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+.confirmation-message p {
+    color: #444;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.confirmation-message p span {
+    font-weight: bold;
+    color: #000;
+}
+
+.hide {
+    display: none !important;
+}
+
+/* Flatpickr overrides for better theme integration */
+.flatpickr-calendar {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 8px !important;
+}
+
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange, .flatpickr-day.selected.inRange, .flatpickr-day.startRange.inRange, .flatpickr-day.endRange.inRange, .flatpickr-day.selected:focus, .flatpickr-day.startRange:focus, .flatpickr-day.endRange:focus, .flatpickr-day.selected:hover, .flatpickr-day.startRange:hover, .flatpickr-day.endRange:hover, .flatpickr-day.selected.prevMonthDay, .flatpickr-day.startRange.prevMonthDay, .flatpickr-day.endRange.prevMonthDay, .flatpickr-day.selected.nextMonthDay, .flatpickr-day.startRange.nextMonthDay, .flatpickr-day.endRange.nextMonthDay {
+    background: #4caf50 !important;
+    border-color: #4caf50 !important;
+    color: #fff !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month:hover {
+    background: #e8f5e9 !important;
+}
+
+.flatpickr-calendar .flatpickr-day.today {
+    border-color: #4caf50 !important;
+}
+    </style>
+</head>
+<body>
+   
+
+    <div class="container">
+        <h1 class="table_name">Book Your Table</h1>
+        <p class="tagline">Experience the best healthy food in town. Reserve your spot now!</p>
+
+        <div class="booking-grid">
+            <div class="restaurant-info-card">
+                <h2>Our Restaurant</h2>
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1740&auto=format&fit=crop" alt="Restaurant Interior" class="restaurant-image">
+                <h3>Green Leaf Cafe</h3>
+                <p><strong>Address:</strong> 123 Health Street, Wellness City, HW 54321</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Hours:</strong> Mon-Sun: 10:00 AM - 10:00 PM</p>
+                <div class="map-placeholder">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.254100523094!2d144.9630579153164!3d-37.81729097975191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b9ae1c5e01%3A0xb3d5964f6916c02!2sFlinders%20Street%20Station!5e0!3m2!1sen!2s!4v1678901234567!5m2!1sen!2s" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="booking-form-card">
+                <h2>Make a Reservation</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests:</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7">7 People</option>
+                            <option value="8">8+ People (please specify in notes)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="datetime">Date and Time:</label>
+                        <input type="text" id="datetime" name="datetime" placeholder="Select Date and Time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Special Requests/Notes:</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Confirm Booking</button>
+                </form>
+                <div id="bookingConfirmation" class="confirmation-message hide">
+                    <h3>Booking Confirmed!</h3>
+                    <p>Thank you, <span id="confName"></span>!</p>
+                    <p>Your table for <span id="confGuests"></span> guests has been booked for <span id="confDateTime"></span> at Green Leaf Cafe.</p>
+                    <p>A confirmation email has been sent to <span id="confEmail"></span>.</p>
+                    <button class="new-booking-btn">Make another booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Flatpickr for date and time selection
+    flatpickr("#datetime", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        minDate: "today", // Only allow booking from today onwards
+        time_24hr: true,
+        minuteIncrement: 30, // Allow selecting every 30 minutes
+        altInput: true,
+        altFormat: "F j, Y h:i K", // User-friendly display format
+        // Optional: Disable certain times/days if restaurant has specific hours
+        // disable: [
+        //     function(date) {
+        //         // Disable Sundays
+        //         return (date.getDay() === 0); 
+        //     }
+        // ],
+        // enable: [
+        //     {
+        //         from: "10:00",
+        //         to: "22:00"
+        //     }
+        // ]
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingConfirmation = document.getElementById('bookingConfirmation');
+    const newBookingBtn = document.querySelector('.new-booking-btn');
+
+    bookingForm.addEventListener('submit', (event) => {
+        event.preventDefault(); // Prevent default form submission
+
+        // Get form values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const guests = document.getElementById('guests').value;
+        const datetime = document.getElementById('datetime').value; // This will be the raw Y-m-d H:i format
+
+        // Basic validation (more robust validation would be needed for a real app)
+        if (!name || !email || !guests || !datetime) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        // Simulate booking confirmation (in a real app, this would send data to a server)
+        console.log('Booking details:', { name, email, guests, datetime });
+
+        // Update confirmation message
+        document.getElementById('confName').textContent = name;
+        document.getElementById('confGuests').textContent = guests + (guests === "1" ? " person" : " people");
+        
+        // Format the datetime for display in the confirmation
+        const selectedDateTime = flatpickr.parseDate(datetime, "Y-m-d H:i");
+        document.getElementById('confDateTime').textContent = flatpickr.formatDate(selectedDateTime, "F j, Y at h:i K");
+
+        document.getElementById('confEmail').textContent = email;
+
+        // Show confirmation, hide form
+        bookingForm.classList.add('hide');
+        bookingConfirmation.classList.remove('hide');
+    });
+
+    newBookingBtn.addEventListener('click', () => {
+        // Reset form and hide confirmation, show form
+        bookingForm.reset();
+        bookingConfirmation.classList.add('hide');
+        bookingForm.classList.remove('hide');
+        // Re-initialize Flatpickr if necessary, or just clear its value
+        const datetimeInput = document.getElementById('datetime');
+        if (datetimeInput._flatpickr) {
+            datetimeInput._flatpickr.clear();
+        }
+    });
+});
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="booking.js"></script>
+</body>
+</html>
+{% endblock %}

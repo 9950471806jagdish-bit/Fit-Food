@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+<html lang="en">
+
+<head>
+    <title>FOODEES</title>
+    {% block content %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+
+    <p1 class="uptext">
+        <h1 style="font-size:50px; padding-left:25px;">GOOD FOOD<br>GOOD DAY</h1>
+        <h3 style="font-size:30px; padding-left:25px">Like home food</h3>
+    </p1>
+
+    <div class="menu">
+
+        <h1 style="font-family:Monospace;">______What's on your mind?______</h1>
+    </div>
+
+    <div class="gallery1">
+
+        <div style="display: flex; justify-content:center;">
+            <div class="box">
+                <a href="{% url 'category_pizza' %}"><img src=" {% static 'images/pizza.jpg' %} " alt="soop"
+                        width="280px" height="180px" style="border-radius: 10px;"></a>
+                <h4>Best Pizza in City</h4>
+            </div>
+
+            <div class="box">
+                <a href="{% url 'category_desserts' %}"><img src="{% static 'images/dessert.jpg' %}" alt="soop"
+                        width="280px" height="180px" style="border-radius: 10px"></a>
+                <h4>Best Desserts in City</h4>
+            </div>
+
+            <div class="box">
+                <a href="{% url 'category_noodles' %}"><img src="{% static 'images/noodels.jpg' %}" alt="soop" width="280px" height="180px"
+                        style="border-radius: 10px"></a>
+                <h4>Best Noodles in City</h4>
+            </div>
+
+            <div class="box">
+                <a href="{% url 'category_burger' %}"><img src="{% static 'images/home_img/Burger.avif' %}" alt="soop" width="280px" height="180px"
+                        style="border-radius: 10px"></a>
+                <h4>Best Chinese food in City</h4>
+
+            </div>
+        </div>
+
+        <hr style="margin-top: 16px;">
+        <h1 style="text-align: center; font-family:Verdana, Geneva, Tahoma, sans-serif;">Book Restaurant Table</h1>
+        <hr>
+        <div class="gallery2">
+            <div style="display: flex;justify-content:center;">
+                <div class="box">
+                    <a href="{% url 'bookTable' %}"><img src="{% static 'images/restaurant1.jpg' %}" alt="soop" width="280px"
+                            height="180px" style="border-radius: 10px;"></a>
+                    <h4>Jor Shor Restaurant</h4>
+                </div>
+
+                <div class="box">
+                    <a href="{% url 'bookTable' %}"><img src="{% static 'images/restaurant2.avif' %}" alt="soop" width="280px"
+                            height="180px" style="border-radius: 10px"></a>
+                    <h4>Seven Spices</h4>
+                </div>
+                <div class="box">
+                    <a href="{% url 'bookTable' %}"><img src="{% static 'images/restaurant3.avif' %}" alt="soop" width="280px"
+                            height="180px" style="border-radius: 10px"></a>
+                    <h4>Kaboose Restaurant</h4>
+                </div>
+
+                <div class="box">
+                    <a href="{% url 'bookTable' %}"><img src="{% static 'images/restaurant4.avif' %}" alt="soop" width="280px"
+                            height="180px" style="border-radius: 10px"></a>
+                    <h4>Tinello-Best Italian</h4>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <div class="footerbar">
+                <div style="margin: 100px;">
+                    <h1>About Us</h1><br>
+                    About Us Overview<br>
+                    Leadership Team<br>
+                    Values In Action<br>
+                    Franchising info<br>
+                    Recalls & Alerts<br>
+                    Accessibility<br>
+                    Investor Relations<br>
+                    News & Notifications
+                </div>
+                <div style="margin: 100px;">
+                    <h1>Services</h1><br>
+                    Services Overview<br>
+                    Delivery Partners<br>
+                    Mobile Order & Pay<br>
+                    Trending Now
+                </div>
+                <div style="margin: 100px;">
+                    <h1>Contact Us</h1><br>
+                    Contact Us Overview<br>
+                    Gift Card FAQs<br>
+                    Donations<br>
+                    Employment<br>
+                    Customer Feedback<br>
+                    Frequently Asked Questions
+                </div>
+            </div>
+
+        </footer>
+        {% endblock %}
+
+</body>
+
+</html>

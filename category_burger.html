@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+<html>
+
+<head>
+    <title>FOODEES</title>
+    {% block content %}
+    <link rel="stylesheet" href="{% static 'css/category_pizza.css' %}">
+    
+      
+</head>
+
+<body>
+    <div class="category">
+        <div class="category-type">
+            <div class="card" style="display:flex;">
+                <img src="{% static 'images/burger/burger1.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Cheese burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹150</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 200, 'images/burger/burger3.avif')">
+                            ADD
+                        </button>
+                        
+                    </div>
+
+
+                        <br>
+                        <h3 class="descreepsun">Serves 1 | Loaded with herbed onion & green capsicum, sweet corn,
+                            tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                            (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g |
+                            Med: 216 Kcal/100g)
+                            Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="category" style="border-radius: solid black;">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger2.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Bison burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹120</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 200, 'images/burger/burger3.avif')">
+                            ADD
+                        </button>
+                        
+                    </div>
+
+                    <br><br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="category">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger3.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Crispy burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹160</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 200, 'images/burger/burger3.avif')">
+                            ADD
+                        </button>
+                    </div>
+
+                    <br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="category">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger4.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Spiced Veggie Delight</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹125</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 200, 'images/burger/burger1.avif')">
+                            ADD
+                        </button>
+                    </div>
+
+                    <br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="category">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger5.webp' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Avocado Bliss Burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹120</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 200, 'images/burger/burger1.avif')">
+                            ADD
+                        </button>
+                    </div>
+
+                    <br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger6.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Pepperoni burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹80</h2>
+                        <button class="Cart" onclick="addToCart('Country Feast', 150, 'images/burger/burger1.avif')">
+                            ADD
+                        </button>
+                    </div>
+
+                    <br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="category">
+        <div class="category-type">
+            <div style="display:flex;">
+                <img src="{% static 'images/burger/burger7.avif' %}" alt="Pizza" width="250px" height="250px"
+                    style="border-radius: 20px;">
+                <div class="detail">
+                    <h1 style="margin-left: 15px;">Tandoori Paneer Burger</h1>
+
+                    <div class="icon-cart">
+                        <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">₹75</h2>
+                        <button class="Cart" >
+                            ADD
+                        </button>
+                    </div>
+
+                    <br>
+                    <h3 class="descreepsun" style="color: rgb(75, 72, 72); padding: 15px;">Serves 1 | Loaded with herbed
+                        onion & green capsicum, sweet corn,
+                        tomato with signature pan sauce and 100% mozzarella cheese. It's a feast you can't refuse
+                        (PAN Per/Med-244 Kcal/100g | TnC-282 Kcal/100g | Stuffed Crust Add : Per: 227 Kcal/100g | Med:
+                        216 Kcal/100g)
+                        Contains Cereals containing Gluten (Wheat), Soya and Milk & Milk Products.</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+    <footer>
+        <div class="footerbar">
+            <div style="margin: 100px;">
+                <h2>About Us</h2><br>
+                About Us Overview<br>
+                Leadership Team<br>
+                Values In Action<br>
+                Franchising info<br>
+                Recalls & Alerts<br>
+                Accessibility<br>
+                Investor Relations<br>
+                News & Notifications
+            </div>
+            <div style="margin: 100px;">
+                <h2>Services</h2><br>
+                Services Overview<br>
+                Delivery Partners<br>
+                Mobile Order & Pay<br>
+                Trending Now
+            </div>
+            <div style="margin: 100px;">
+                <h2>Contact Us</h2><br>
+                Contact Us Overview<br>
+                Gift Card FAQs<br>
+                Donations<br>
+                Employment<br>
+                Customer Feedback<br>
+                Frequently Asked Questions
+            </div>
+
+        </div>
+
+    </footer>
+    <script>
+        document.querySelectorAll('.Cart').forEach(function(button) {
+          button.addEventListener('click', function() {
+            const productDiv = button.closest('.category-type');
+            const name = productDiv.querySelector('h1').textContent.trim();
+            const priceText = productDiv.querySelector('h2').textContent.trim();
+            const price = parseInt(priceText.replace('₹', ''));
+            //const note = productDiv.querySelector('.textbar').value.trim();
+            const image = productDiv.querySelector('img').getAttribute('src');
+      
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+            // Match on name + note
+            const existing = cart.find(item => item.name === name );
+            if (existing) {
+              existing.quantity += 1;
+            } else {
+              cart.push({ name, price, quantity: 1, image });
+            }
+      
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+          });
+        });
+      </script>
+
+    {% endblock %}
+
+</body>
+
+</html>
